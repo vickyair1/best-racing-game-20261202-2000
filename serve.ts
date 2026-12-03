@@ -1,5 +1,5 @@
 // serve.ts — a tiny static server for game/ (Node 22, standard library only), so
-// APEX SERPENT can be played locally without a build step: `node serve.ts` serves
+// SLIPSTREAM SERPENT can be played locally without a build step: `node serve.ts` serves
 // game/ on http://localhost:8080. It refuses any path outside game/ and does nothing
 // else clever; it is a development convenience, not a web server for the internet.
 import { createReadStream, statSync } from 'node:fs';
@@ -57,5 +57,5 @@ createServer((request, response) => {
   });
   createReadStream(file).pipe(response);
 }).listen(port, () => {
-  console.log(`APEX SERPENT: serving game/ at http://localhost:${port}`);
+  console.log(`SLIPSTREAM SERPENT: serving game/ at http://localhost:${port}`);
 });

@@ -1,4 +1,4 @@
-// APEX SERPENT — Grand Circuit, handed in for make.fun's best-racing-game bounty.
+// SLIPSTREAM SERPENT — Grand Circuit, handed in for make.fun's best-racing-game bounty.
 // Node 22, standard library only. This program copies the playable game (game/, plain
 // static files a desktop browser loads offline) and its screenshots (screenshots/) to
 // /output, then writes /output/dossier.json with buildDossier from the vendored
@@ -37,10 +37,10 @@ const caps: DossierCaps = {
 try {
   const dossier = buildDossier(out, caps);
   writeFileSync(join(out, 'dossier.json'), dossier);
-  console.log(`APEX SERPENT: dossier written (${dossier.length} bytes) to ${join(out, 'dossier.json')}`);
+  console.log(`SLIPSTREAM SERPENT: dossier written (${dossier.length} bytes) to ${join(out, 'dossier.json')}`);
 } catch (err) {
   if (err instanceof DossierError) {
-    console.error(`APEX SERPENT: buildDossier refused this entry: ${err.message}`);
+    console.error(`SLIPSTREAM SERPENT: buildDossier refused this entry: ${err.message}`);
     process.exitCode = 1;
   } else {
     throw err;
