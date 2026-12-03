@@ -7,7 +7,7 @@ import {
   BOOST_CLEAN_LAP, BOOST_DRAIN, BOOST_DRIFT_RATE, BOOST_FORCE, BOOST_MAX, BOOST_PAD_GAIN,
 } from "./config.js";
 import { angleDelta, clamp } from "./random.js";
-import { nearestOnTrack } from "./track.js";
+import { nearestOnTrack, sampleAt } from "./track.js";
 
 export function createCar(spec, driver) {
   return {
@@ -49,8 +49,7 @@ export function placeOnGrid(car, track, gridSlot) {
   const row = Math.floor(gridSlot / 2);
   const col = gridSlot % 2;
   const s = track.startS - 26 - row * 44;
-  const wrapped = ((s % track.length) + track.length) % track.length;
-  const base = track.samples[Math.floor((wrapped / track.length) * track.samples.length) % track.samples.length];
+  const base = sampleAt(track, s); // exact centreline point behind the line
   const lateral = col === 0 ? -track.halfWidth * 0.42 : track.halfWidth * 0.42;
   car.x = base.x + base.nx * lateral;
   car.y = base.y + base.ny * lateral;

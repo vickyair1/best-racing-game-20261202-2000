@@ -1,4 +1,4 @@
-// main.js — APEX SERPENT: Grand Circuit. Boots the canvas, owns the screens (menu,
+// main.js — SLIPSTREAM SERPENT: Grand Circuit. Boots the canvas, owns the screens (menu,
 // race, pause), advances the race in fixed 1/60 s ticks from an accumulator so the
 // game plays identically at any refresh rate, and stages the deterministic screenshot
 // scenes when the page is opened with ?shot=.
@@ -73,6 +73,11 @@ function handleMenuInput() {
 function handleRaceInput() {
   if (input.consumePressed("KeyM")) audio.toggleMute();
   if (input.consumePressed("KeyP")) paused = !paused;
+  if (input.consumePressed("KeyC")) {
+    race.cameraMode = race.cameraMode === "chase" ? "north" : "chase";
+    race.camRot = null; // snap to the new view instead of swinging across
+    statusEl.textContent = race.cameraMode === "chase" ? "Chase camera." : "North-up camera.";
+  }
   if (input.consumePressed("Escape")) {
     screen = "menu";
     race = null;

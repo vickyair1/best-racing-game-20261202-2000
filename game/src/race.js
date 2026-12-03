@@ -29,7 +29,10 @@ export function createRace({ trackDef, playerCarId, totalLaps, seed, autopilot =
   }
   // Grid: the player starts third — two rivals to hunt, three mirrors full of trouble.
   const gridOrder = [cars[1], cars[2], player, cars[3], cars[4], cars[5]];
-  gridOrder.forEach((car, i) => placeOnGrid(car, track, i));
+  gridOrder.forEach((car, i) => {
+    placeOnGrid(car, track, i);
+    car.raceNumber = i + 1; // painted on the nose roundel so cars read at a glance
+  });
   return {
     track,
     cars,
@@ -46,6 +49,8 @@ export function createRace({ trackDef, playerCarId, totalLaps, seed, autopilot =
     finishOrder: [],
     playerFinishRank: null,
     results: null,
+    cameraMode: "chase", // chase (close, rotating) | north (classic fixed-north view)
+    camRot: null, // smoothed chase-camera rotation, visual state only
     skidMarks: [], // { x, y, angle, life } painted by drifting tyres
     particles: [], // { x, y, vx, vy, life, maxLife, size, color, kind }
     confetti: [],

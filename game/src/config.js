@@ -2,7 +2,7 @@
 // their own shapes and moods, the rival roster, and the tuning constants the physics and
 // the AI share. Everything here is data; the systems that use it live in their own files.
 
-export const GAME_TITLE = "APEX SERPENT";
+export const GAME_TITLE = "SLIPSTREAM SERPENT";
 export const GAME_SUBTITLE = "GRAND CIRCUIT";
 
 // Fixed simulation step: the race advances in whole 1/60 s ticks, so physics, lap timing
@@ -40,7 +40,7 @@ export const CARS = [
   {
     id: "wasp",
     name: "WASP RX",
-    tagline: "Featherweight hatch — brakes late, turns hard",
+    tagline: "Featherweight hatch, brakes late",
     body: "hatch",
     topSpeed: 376,
     accel: 224,
@@ -55,7 +55,7 @@ export const CARS = [
   {
     id: "lance",
     name: "LANCE X",
-    tagline: "Open-wheel arrow — fastest, bites back",
+    tagline: "Open-wheel arrow, fastest of all",
     body: "formula",
     topSpeed: 472,
     accel: 232,
